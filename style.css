@@ -1,0 +1,294 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Reusable colours */
+:root {
+  --navy: #182b3a;
+  --blue: #3c82c7;
+  --pale-blue: #eaf4ff;
+  --line: #d9e3eb;
+  --muted: #647483;
+}
+
+/* Page background and centering */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eaf4ff, #f8fbfd);
+}
+
+/* Main calculator card */
+.app-card {
+  width: min(620px, 100%);
+  padding: 34px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 45px rgba(24, 43, 58, 0.12);
+}
+
+/* Heading area */
+.logo {
+  margin: 0 0 22px;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.logo span {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  border-radius: 8px;
+  color: white;
+  background: var(--blue);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 10px 0 29px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Input layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.input-box,
+.counter {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: white;
+}
+
+.input-box:focus-within,
+.counter:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(60, 130, 199, 0.14);
+}
+
+.input-box span {
+  padding: 0 15px;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 0;
+  outline: 0;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+/* Plus and minus counter */
+.counter {
+  overflow: hidden;
+}
+
+.counter input {
+  text-align: center;
+}
+
+.counter button {
+  width: 48px;
+  height: 100%;
+  border: 0;
+  color: var(--blue);
+  background: var(--pale-blue);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.counter button:hover {
+  background: #d8eaff;
+}
+
+/* Tip-method switch */
+.method-switch {
+  display: flex;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 11px;
+  background: var(--pale-blue);
+}
+
+.method-btn {
+  flex: 1;
+  padding: 9px 6px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.method-btn.active {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px rgba(24, 43, 58, 0.12);
+}
+
+/* Quick tip buttons */
+.tip-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tip-btn {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--navy);
+  background: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tip-btn:hover,
+.tip-btn.active {
+  border-color: var(--blue);
+  color: white;
+  background: var(--blue);
+}
+
+/* Calculate and reset buttons */
+.calculate-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 0;
+  border-radius: 11px;
+  color: white;
+  background: var(--blue);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculate-btn:hover:not(:disabled) {
+  background: #286da9;
+}
+
+.calculate-btn:disabled {
+  background: #a9b4c0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.error {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: #c33d39;
+  font-size: 0.85rem;
+}
+
+/* Result section */
+.result {
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  background: var(--pale-blue);
+}
+
+.result p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.result strong {
+  display: block;
+  margin: 5px 0;
+  color: var(--blue);
+  font-size: 2rem;
+}
+
+.result small {
+  color: var(--muted);
+}
+
+.reset-btn {
+  display: block;
+  margin: 19px auto 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  color: var(--blue);
+}
+
+/* Mobile design */
+@media (max-width: 520px) {
+  .app-card {
+    padding: 25px 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
+
+/* Hide the default up/down arrows inside number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

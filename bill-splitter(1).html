@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split Easy | Bill Splitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-card">
+    <header>
+      <p class="logo"><span>₹</span> Split Easy</p>
+      <h1>Split your bill fairly.</h1>
+      <p class="subtitle">Enter the bill, add a tip, and see each person's share.</p>
+    </header>
+
+    <section class="form-grid">
+      <div class="full-width">
+        <label for="bill">Total bill amount</label>
+        <div class="input-box">
+          <span>₹</span>
+          <input id="bill" type="number" min="0"  placeholder="0.00">
+        </div>
+      </div>
+
+      <div>
+        <label for="people">Number of people</label>
+        <div class="counter">
+          <button id="minus" type="button">−</button>
+          <input id="people" type="number" min="1" placeholder="2">
+          <button id="plus" type="button">+</button>
+        </div>
+      </div>
+
+      <div>
+        <label id="tipLabel" for="tip">Tip percentage</label>
+        <div class="input-box">
+          <span id="tipSymbol">%</span>
+          <input id="tip" type="number" min="0" placeholder="0.00">
+        </div>
+      </div>
+    </section>
+
+    <div class="tip-row">
+      <span id="quickTipLabel">Quick percentage:</span>
+      <button class="tip-btn " data-tip="0" >0%</button>
+      <button class="tip-btn" data-tip="5">5%</button>
+      <button class="tip-btn" data-tip="10">10%</button>
+      <button class="tip-btn" data-tip="15">15%</button>
+    </div>
+
+    <button class="calculate-btn" id="calculate">Calculate</button>
+    <p class="error" id="error" aria-live="polite"></p>
+
+    <section class="result">
+      <p>Each person pays</p>
+      <strong id="share">₹0.00</strong>
+      <small id="details">Enter your bill to see the result.</small>
+    </section>
+
+    <button class="reset-btn" id="reset">Reset calculator</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
